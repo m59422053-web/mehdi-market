@@ -58,6 +58,22 @@ document.getElementById('orderForm').addEventListener('submit', async function(e
 توضیحات: ${document.getElementById('details').value}`;
 
   try {
+await fetch(
+  "https://script.google.com/macros/s/AKfycbxtXfDP9Ls1EclhKEMUBVtNeiHWMFS95b7DqPfq4t_da4q_reKbVNHm0pff2Yw1ozdknw/exec",
+  {
+    method: "POST",
+    mode: "no-cors",
+    headers: {
+      "Content-Type": "text/plain;charset=utf-8"
+    },
+    body: JSON.stringify({
+      name: document.getElementById("name").value,
+      service: document.getElementById("service").value,
+      details: document.getElementById("details").value
+    })
+  }
+);
+
     await navigator.clipboard.writeText(msg);
     alert('متن سفارش کپی شد. حالا آن را در سروش ارسال کنید.');
   } catch (err) {
